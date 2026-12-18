@@ -4,6 +4,15 @@ URL shortener backend — Fastify, TypeScript, Prisma, PostgreSQL, Redis.
 
 Auto short URLs are derived from the database `id` via Base62 (`encodeBase62(id)`); Pro users can also pick a custom slug.
 
+## Features
+
+- Auto-generated short URLs (Base62 over the database id) and custom slugs for Pro users
+- JWT authentication with user tiers and roles
+- Two-level cache (in-memory, then Redis) on redirects
+- Rate limiting and Swagger UI at `/docs`
+- Replicated PostgreSQL (repmgr + pgpool) behind Docker Compose
+- Unit and integration tests with Jest
+
 ## System design
 
 ![System design diagram](docs/system-design.svg)
@@ -110,6 +119,10 @@ npx tsx src/main.ts    # run without build (dev)
 npm test               # unit + integration; needs the database up (`pgpool` on `POSTGRES_PORT`)
 ```
 
+## Status
+
+Working backend; known limitations are documented above (Loki logging and analytics from the system-design diagram are not implemented yet).
+
 ## License
 
-ISC
+MIT — see [LICENSE](LICENSE).
